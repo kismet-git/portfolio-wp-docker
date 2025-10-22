@@ -1,0 +1,8 @@
+uploads/
+db.sql
+wp-content/themes/uncode/
+wp-content/plugins/uncode*/
+node_modules/
+vendor/
+*.log
+.DS_Store
