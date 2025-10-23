@@ -1,8 +1,39 @@
-uploads/
-db.sql
-wp-content/themes/uncode/
-wp-content/plugins/uncode*/
+cat > .gitignore <<'EOF'
+# macOS cruft
+.DS_Store
+
+# Node/PHP common
 node_modules/
 vendor/
+
+# Docker/MySQL volumes and dumps
+db/
+schema/
+*.sql
+*.sql.gz
+
+# Local env & editor
+.env
+.vscode/
 *.log
-.DS_Store
+
+# WordPress content we do NOT version
+wordpress/wp-content/uploads/
+wordpress/wp-content/cache/
+wordpress/wp-content/upgrade/
+wordpress/wp-content/debug.log
+
+# Ignore all plugins & themes by default
+wordpress/wp-content/plugins/*
+wordpress/wp-content/themes/*
+
+# Keep the Uncode child theme only
+!wordpress/wp-content/themes/uncode-child/
+!wordpress/wp-content/themes/uncode-child/**
+
+# Optional: keep custom MU-plugins folder if you add one later
+# !wordpress/wp-content/mu-plugins/
+
+# Ignore parent theme & licensed packages
+wordpress/wp-content/themes/uncode/
+EOF

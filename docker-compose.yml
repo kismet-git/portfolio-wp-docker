@@ -1,0 +1,40 @@
+services:
+  wordpress:
+    image: wordpress:latest
+    container_name: portfolio-wp_wordpress
+    restart: always
+    ports:
+      - "8080:80"
+    environment:
+      WORDPRESS_DB_HOST: db
+      WORDPRESS_DB_USER: uez50xxggyho0
+      WORDPRESS_DB_PASSWORD: zdwrqrh6cmvi
+      WORDPRESS_DB_NAME: dbcfu4hehmrnma
+    volumes:
+      - ./wordpress/wp-content:/var/www/html/wp-content
+    depends_on:
+      - db
+
+  db:
+    image: mysql:8.0
+    container_name: portfolio-wp_db
+    restart: always
+    environment:
+      MYSQL_ROOT_PASSWORD: root
+      MYSQL_DATABASE: dbcfu4hehmrnma
+      MYSQL_USER: uez50xxggyho0
+      MYSQL_PASSWORD: zdwrqrh6cmvi
+    volumes:
+      - ./db:/var/lib/mysql
+      - ./schema/:/docker-entrypoint-initdb.d
+
+  phpmyadmin:
+    image: phpmyadmin:latest
+    container_name: portfolio-wp_pma
+    restart: always
+    environment:
+      PMA_HOST: db
+      PMA_USER: uez50xxggyho0
+      PMA_PASSWORD: zdwrqrh6cmvi
+    ports:
+      - "8081:80"
